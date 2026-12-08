@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HVAC By Oscar – Seguimiento de Servicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --card-bg: #131c31;
+      --card-inner: #0f172a;
+      --primary: #2563eb;
+      --cyan: #06b6d4;
+      --orange: #f97316;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #253352;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 55%); color: var(--text); min-height: 100vh; padding: 16px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 48px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(6, 182, 212, 0.45); color: var(--cyan); font-weight: 800; font-size: 12.5px; }
+    .lang-box { display: flex; background: var(--card-bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
+    .sec-title { font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .status-pill { display: inline-block; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+    .st-scheduled { background: rgba(37,99,235,0.2); color: #60a5fa; border: 1px solid rgba(96,165,250,0.4); }
+    .st-in_progress { background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(251,146,60,0.45); }
+    .st-completed { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.45); }
+    .st-canceled { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(248,113,113,0.45); }
+    .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .step { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; opacity: 0.55; }
+    .step.done { opacity: 1; border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
+    .step.active { opacity: 1; border-color: var(--cyan); background: rgba(6, 182, 212, 0.14); }
+    .step .dot { font-size: 18px; margin-bottom: 4px; }
+    .step .lbl { font-size: 11.5px; font-weight: 700; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(148,163,184,0.12); font-size: 13.5px; }
+    .kv:last-child { border-bottom: none; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 700; text-align: right; }
+    .text-block { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; margin-top: 8px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .photo-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .photo-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .photo-tag { padding: 6px 8px; font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; color: var(--muted); }
+    .pin-input { width: 100%; background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 8px; text-align: center; outline: none; margin: 12px 0; }
+    .pin-input:focus { border-color: var(--cyan); }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 14px; font-weight: 800; cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--primary), var(--cyan)); }
+    .btn-outline { width: 100%; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+    .error-box { color: #fca5a5; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); border-radius: 10px; padding: 10px; font-size: 13px; margin-top: 8px; }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 16px; z-index: 999; }
+    .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 12px; }
+    .lightbox .cap { margin-top: 10px; color: #e2e8f0; font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="badge" id="companyBadge">❄️ HVAC BY OSCAR</div>
+      <div class="lang-box">
+        <button class="lang-btn active" id="btnEs" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div id="mainContent" class="card">
+      <p style="text-align:center;color:var(--muted);padding:24px 0;">Cargando progreso de tu servicio...</p>
+    </div>
+
+    <div style="text-align:center;margin-top:4px;">
+      <a href="./book.html" class="btn-outline" id="bookLink">📅 ¿Necesitas agendar otro servicio?</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lbImg" src="" alt="">
+    <div class="cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    const ENDPOINT = 'https://uexaijyssbqmtazxyzyb.supabase.co/functions/v1/client-portal';
+    const API_KEY = 'sb_publishable_vl7hABO65VbBueZdUF1pTg_UOy6BsJx';
+    const params = new URLSearchParams(window.location.search);
+    const token = (params.get('t') || '').trim();
+    let lang = (params.get('lang') === 'en' || navigator.language.startsWith('en')) ? 'en' : 'es';
+    let lastData = null;
+    let savedPin = '';
+
+    const i18n = {
+      es: {
+        loading: 'Cargando progreso de tu servicio...',
+        missing: 'Enlace inválido o incompleto.',
+        inactive: 'Este enlace de seguimiento está desactivado, expiró o no existe.',
+        pinTitle: 'Verificación de Seguridad',
+        pinDesc: 'Ingresa los últimos 4 dígitos del teléfono registrado para ver tu servicio.',
+        pinBtn: 'Desbloquear Portal',
+        wrongPin: 'Los dígitos no coinciden con el teléfono registrado.',
+        order: 'Orden de Servicio',
+        customer: 'Cliente',
+        address: 'Dirección',
+        unit: 'Unidad / Apt',
+        tech: 'Técnico Asignado',
+        equip: 'Equipo HVAC',
+        problem: 'Solicitud / Problema Reportado',
+        diagnosis: 'Diagnóstico Técnico',
+        workDone: 'Trabajo Realizado',
+        materials: 'Partes y Materiales',
+        invoice: 'Resumen de Factura',
+        total: 'Total',
+        paid: 'Pagado',
+        balance: 'Saldo Pendiente',
+        photos: 'Fotos del Servicio (Antes / Después)',
+        before: 'ANTES',
+        after: 'DESPUÉS',
+        refresh: 'Actualizar Progreso',
+        book: '📅 ¿Necesitas agendar otro servicio?',
+        steps: ['Agendado', 'En Progreso', 'Completado'],
+        statuses: { scheduled: 'Agendado', in_progress: 'En Progreso', completed: 'Completado', canceled: 'Cancelado', estimate: 'Cotización' }
+      },
+      en: {
+        loading: 'Loading your live service progress...',
+        missing: 'Invalid or incomplete portal link.',
+        inactive: 'This tracking link has been deactivated, expired, or was not found.',
+        pinTitle: 'Security Verification',
+        pinDesc: 'Enter the last 4 digits of your registered phone number to view details.',
+        pinBtn: 'Unlock Portal',
+        wrongPin: 'Those digits do not match the registered phone number.',
+        order: 'Service Order',
+        customer: 'Customer',
+        address: 'Address',
+        unit: 'Unit / Apt',
+        tech: 'Assigned Technician',
+        equip: 'HVAC Equipment',
+        problem: 'Requested Service / Issue',
+        diagnosis: 'Technical Diagnosis',
+        workDone: 'Work Completed',
+        materials: 'Parts & Materials',
+        invoice: 'Invoice Summary',
+        total: 'Total',
+        paid: 'Paid',
+        balance: 'Balance Due',
+        photos: 'Service Photos (Before / After)',
+        before: 'BEFORE',
+        after: 'AFTER',
+        refresh: 'Refresh Progress',
+        book: '📅 Need to schedule another service?',
+        steps: ['Scheduled', 'In Progress', 'Completed'],
+        statuses: { scheduled: 'Scheduled', in_progress: 'In Progress', completed: 'Completed', canceled: 'Canceled', estimate: 'Estimate' }
+      }
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function fmtMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btnEs').classList.toggle('active', l === 'es');
+      document.getElementById('btnEn').classList.toggle('active', l === 'en');
+      document.getElementById('bookLink').textContent = i18n[lang].book;
+      if (lastData) render(lastData);
+    }
+
+    async function fetchPortal(pin = '') {
+      const t = i18n[lang];
+      const root = document.getElementById('mainContent');
+      if (!token) {
+        root.innerHTML = `<div class="error-box">${esc(t.missing)}</div>`;
+        return;
+      }
+      try {
+        const resp = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': API_KEY },
+          body: JSON.stringify({ token, phonePin: pin })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          root.innerHTML = `<div class="error-box">${esc(t.inactive)}</div>`;
+          return;
+        }
+        lastData = data;
+        if (pin) savedPin = pin;
+        render(data);
+      } catch (e) {
+        root.innerHTML = `<div class="error-box">Connection error</div>`;
+      }
+    }
+
+    function submitPin() {
+      const val = document.getElementById('pinField').value.trim();
+      fetchPortal(val);
+    }
+
+    function openLightboxFromCard(el) {
+      document.getElementById('lbImg').src = el.dataset.src || '';
+      document.getElementById('lbCap').textContent = el.dataset.cap || '';
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function render(data) {
+      const t = i18n[lang];
+      const root = document.getElementById('mainContent');
+      if (data.company && data.company.name) {
+        document.getElementById('companyBadge').textContent = '❄️ ' + data.company.name.toUpperCase();
+      }
+
+      if (data.requiresPin && !data.verified) {
+        const custName = data.preview?.customerFirstName ? ` (${esc(data.preview.customerFirstName)})` : '';
+        root.innerHTML = `
+          <div class="sec-title">🔒 ${esc(t.pinTitle)}</div>
+          <h2 style="font-size:20px;margin-bottom:6px;">${esc(t.order)} #${esc(data.preview?.jobId)}${custName}</h2>
+          <p style="font-size:13px;color:var(--muted);">${esc(t.pinDesc)}</p>
+          <input id="pinField" class="pin-input" type="tel" maxlength="4" placeholder="••••" autofocus onkeydown="if(event.key==='Enter')submitPin()">
+          <button class="btn" onclick="submitPin()">${esc(t.pinBtn)}</button>
+          ${data.wrongPin ? `<div class="error-box">${esc(t.wrongPin)}</div>` : ''}
+        `;
+        return;
+      }
+
+      const job = data.job;
+      const st = job.status || 'scheduled';
+      const stLabel = t.statuses[st] || st;
+      const isCanceled = st === 'canceled';
+      const s1Done = !isCanceled;
+      const s2Done = st === 'in_progress' || st === 'completed';
+      const s3Done = st === 'completed';
+
+      let html = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div class="sec-title">${esc(t.order)} #${esc(job.id)}</div>
+            <h2 style="font-size:20px;">${esc(data.customer?.fullName || '')}</h2>
+          </div>
+          <span class="status-pill st-${esc(st)}">${esc(stLabel)}</span>
+        </div>
+        ${isCanceled ? '' : `
+        <div class="stepper">
+          <div class="step ${s1Done ? 'done' : ''}"><div class="dot">${s1Done ? '✅' : '🕒'}</div><div class="lbl">${esc(t.steps[0])}</div></div>
+          <div class="step ${s2Done ? (st === 'in_progress' ? 'active' : 'done') : ''}"><div class="dot">${s2Done ? '🔧' : '⏳'}</div><div class="lbl">${esc(t.steps[1])}</div></div>
+          <div class="step ${s3Done ? 'done' : ''}"><div class="dot">${s3Done ? '🎉' : '🏁'}</div><div class="lbl">${esc(t.steps[2])}</div></div>
+        </div>`}
+        <div style="margin-top:14px;">
+          ${data.customer?.address ? `<div class="kv"><span class="k">${esc(t.address)}</span><span class="v">${esc(data.customer.address)}</span></div>` : ''}
+          ${job.unitNumber ? `<div class="kv"><span class="k">${esc(t.unit)}</span><span class="v">${esc(job.unitNumber)}</span></div>` : ''}
+          ${job.assignedTechnician ? `<div class="kv"><span class="k">${esc(t.tech)}</span><span class="v">${esc(job.assignedTechnician)}</span></div>` : ''}
+        </div>
+      `;
+
+      const eq = data.equipments?.outdoor;
+      const eqIn = data.equipments?.indoor;
+      if (eq || eqIn) {
+        const eqText = [eq ? `${eq.brand} ${eq.model || ''} ${eq.tonnage || ''}`.trim() : '', eqIn ? `Indoor: ${eqIn.brand} ${eqIn.model || ''}`.trim() : ''].filter(Boolean).join(' • ');
+        html += `<div class="kv" style="margin-top:6px;"><span class="k">${esc(t.equip)}</span><span class="v">${esc(eqText)}</span></div>`;
+      }
+
+      if (job.problem) {
+        html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.problem)}</div><div class="text-block">${esc(job.problem)}</div></div>`;
+      }
+      if (job.diagnosis) {
+        html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.diagnosis)}</div><div class="text-block">${esc(job.diagnosis)}</div></div>`;
+      }
+      if (job.workDone) {
+        html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.workDone)}</div><div class="text-block">${esc(job.workDone)}</div></div>`;
+      }
+
+      if (Array.isArray(data.materials) && data.materials.length > 0) {
+        html += `<div style="margin-top:16px;"><div class="sec-title">${esc(t.materials)}</div>`;
+        for (const m of data.materials) {
+          const qty = Number(m.quantity || 1);
+          html += `<div class="kv"><span class="k">${esc(m.name)} (${qty})</span><span class="v">${fmtMoney(qty * Number(m.unitPrice || 0))}</span></div>`;
+        }
+        html += `</div>`;
+      }
+
+      if (data.invoice) {
+        const inv = data.invoice;
+        const bal = Math.max(0, Number(inv.totalAmount || 0) - Number(inv.paidAmount || 0));
+        html += `
+          <div style="margin-top:16px;background:var(--card-inner);border:1px solid var(--border);border-radius:14px;padding:14px;">
+            <div class="sec-title">🧾 ${esc(t.invoice)} (${esc(inv.invoiceNumber)})</div>
+            <div class="kv"><span class="k">${esc(t.total)}</span><span class="v">${fmtMoney(inv.totalAmount)}</span></div>
+            <div class="kv"><span class="k">${esc(t.paid)}</span><span class="v" style="color:var(--green);">${fmtMoney(inv.paidAmount)}</span></div>
+            <div class="kv"><span class="k">${esc(t.balance)}</span><span class="v" style="color:${bal > 0 ? 'var(--orange)' : 'var(--green)'};">${fmtMoney(bal)}</span></div>
+          </div>
+        `;
+      }
+
+      if (Array.isArray(data.photos) && data.photos.length > 0) {
+        html += `<div style="margin-top:16px;"><div class="sec-title">📸 ${esc(t.photos)}</div><div class="photo-grid">`;
+        for (const ph of data.photos) {
+          const tag = ph.type === 'after' ? t.after : t.before;
+          html += `
+            <div class="photo-card" data-src="${esc(ph.url)}" data-cap="${esc(ph.note || tag)}" onclick="openLightboxFromCard(this)">
+              <img src="${esc(ph.url)}" alt="${esc(tag)}">
+              <div class="photo-tag"><span>${esc(tag)}</span><span>🔍</span></div>
+            </div>
+          `;
+        }
+        html += `</div></div>`;
+      }
+
+      html += `
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" style="flex:1;" onclick="fetchPortal(savedPin)">🔄 ${esc(t.refresh)}</button>
+          ${data.company?.phone ? `<a class="btn-outline" style="flex:1;" href="tel:${esc(data.company.phone)}">📞 ${esc(data.company.phone)}</a>` : ''}
+        </div>
+      `;
+      root.innerHTML = html;
+    }
+
+    setLang(lang);
+    fetchPortal();
+  </script>
+</body>
+</html>
