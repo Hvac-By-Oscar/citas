@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HVAC By Oscar – Seguimiento de Servicio</title>
+  <title>ROLTEK INC. – Seguimiento de Servicio</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -15,6 +15,7 @@
       --orange: #f97316;
       --green: #10b981;
       --red: #ef4444;
+      --gold: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #253352;
@@ -33,6 +34,7 @@
     .st-scheduled { background: rgba(37,99,235,0.2); color: #60a5fa; border: 1px solid rgba(96,165,250,0.4); }
     .st-in_progress { background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(251,146,60,0.45); }
     .st-completed { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.45); }
+    .st-estimate { background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.45); }
     .st-canceled { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(248,113,113,0.45); }
     .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .step { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; opacity: 0.55; }
@@ -51,9 +53,25 @@
     .photo-tag { padding: 6px 8px; font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; color: var(--muted); }
     .pin-input { width: 100%; background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 8px; text-align: center; outline: none; margin: 12px 0; }
     .pin-input:focus { border-color: var(--cyan); }
+    .text-input { width: 100%; background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 14px; font-weight: 600; outline: none; margin: 8px 0; }
+    .text-input:focus { border-color: var(--cyan); }
     .btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 14px; font-weight: 800; cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--primary), var(--cyan)); }
+    .btn-green { width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer; color: #fff; background: linear-gradient(135deg, #059669, #10b981); }
     .btn-outline { width: 100%; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
     .error-box { color: #fca5a5; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); border-radius: 10px; padding: 10px; font-size: 13px; margin-top: 8px; }
+    .ok-box { color: #6ee7b7; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45); border-radius: 14px; padding: 14px; margin-top: 14px; }
+    .est-box { margin-top: 16px; background: var(--card-inner); border: 1px solid rgba(139,92,246,0.45); border-radius: 16px; padding: 14px; }
+    .opt-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+    .opt-card.selected { border-color: var(--green); background: rgba(16,185,129,0.12); }
+    .opt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .opt-tier { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 3px 8px; border-radius: 999px; background: rgba(37,99,235,0.2); color: #93c5fd; }
+    .opt-rec { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .opt-price { font-size: 18px; font-weight: 900; color: #34d399; }
+    .opt-desc { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; white-space: pre-wrap; }
+    .sig-wrap { background: #ffffff; border-radius: 12px; border: 2px dashed #94a3b8; overflow: hidden; margin: 8px 0; touch-action: none; }
+    .sig-canvas { width: 100%; height: 155px; display: block; cursor: crosshair; }
+    .sig-preview { background: #ffffff; border-radius: 10px; padding: 8px; margin-top: 10px; text-align: center; }
+    .sig-preview img { max-height: 96px; max-width: 100%; }
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 16px; z-index: 999; }
     .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 12px; }
     .lightbox .cap { margin-top: 10px; color: #e2e8f0; font-size: 13px; text-align: center; }
@@ -62,7 +80,7 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <div class="badge" id="companyBadge">❄️ HVAC BY OSCAR</div>
+      <div class="badge" id="companyBadge">❄️ ROLTEK INC.</div>
       <div class="lang-box">
         <button class="lang-btn active" id="btnEs" onclick="setLang('es')">ES</button>
         <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
@@ -91,6 +109,11 @@
     let lang = (params.get('lang') === 'en' || navigator.language.startsWith('en')) ? 'en' : 'es';
     let lastData = null;
     let savedPin = '';
+    let selectedOptionTier = null;
+    let sigCanvas = null;
+    let sigCtx = null;
+    let sigDrawing = false;
+    let sigHasInk = false;
 
     const i18n = {
       es: {
@@ -121,7 +144,22 @@
         refresh: 'Actualizar Progreso',
         book: '📅 ¿Necesitas agendar otro servicio?',
         steps: ['Agendado', 'En Progreso', 'Completado'],
-        statuses: { scheduled: 'Agendado', in_progress: 'En Progreso', completed: 'Completado', canceled: 'Cancelado', estimate: 'Cotización' }
+        statuses: { scheduled: 'Agendado', in_progress: 'En Progreso', completed: 'Completado', canceled: 'Cancelado', estimate: 'Estimado / Cotización' },
+        estTitle: 'Aprobación y Firma Digital del Estimado',
+        estChoose: 'Selecciona la opción que deseas aprobar:',
+        estRec: '⭐ RECOMENDADO',
+        estNameLabel: 'Nombre Completo de Quien Autoriza:',
+        estNamePh: 'Escribe tu nombre completo',
+        estSignLabel: 'Firma Digital (dibuja con tu dedo o mouse):',
+        estClear: 'Limpiar Firma',
+        estApproveBtn: '✅ Aprobar y Firmar Estimado',
+        estSending: 'Guardando aprobación...',
+        estNeedName: 'Por favor escribe tu nombre completo.',
+        estNeedSig: 'Por favor dibuja tu firma en el recuadro blanco.',
+        estApprovedTitle: '✅ Estimado Aprobado y Firmado',
+        estSignedBy: 'Firmado por',
+        estOptionChosen: 'Opción elegida',
+        tiers: { good: 'Opción Bueno', better: 'Opción Mejor', best: 'Opción Óptimo', standard: 'Estimado Oficial' }
       },
       en: {
         loading: 'Loading your live service progress...',
@@ -151,7 +189,22 @@
         refresh: 'Refresh Progress',
         book: '📅 Need to schedule another service?',
         steps: ['Scheduled', 'In Progress', 'Completed'],
-        statuses: { scheduled: 'Scheduled', in_progress: 'In Progress', completed: 'Completed', canceled: 'Canceled', estimate: 'Estimate' }
+        statuses: { scheduled: 'Scheduled', in_progress: 'In Progress', completed: 'Completed', canceled: 'Canceled', estimate: 'Estimate / Quote' },
+        estTitle: 'Digital Estimate Approval & Signature',
+        estChoose: 'Select the option you wish to approve:',
+        estRec: '⭐ RECOMMENDED',
+        estNameLabel: 'Full Name of Authorizing Signer:',
+        estNamePh: 'Enter your full name',
+        estSignLabel: 'Digital Signature (draw with finger or mouse):',
+        estClear: 'Clear Signature',
+        estApproveBtn: '✅ Approve & Sign Estimate',
+        estSending: 'Submitting approval...',
+        estNeedName: 'Please enter your full name.',
+        estNeedSig: 'Please draw your signature in the white box.',
+        estApprovedTitle: '✅ Estimate Approved & Signed',
+        estSignedBy: 'Signed by',
+        estOptionChosen: 'Selected option',
+        tiers: { good: 'Good Option', better: 'Better Option', best: 'Best Option', standard: 'Official Estimate' }
       }
     };
 
@@ -191,6 +244,10 @@
         }
         lastData = data;
         if (pin) savedPin = pin;
+        if (data.estimatePortal?.options?.length && !selectedOptionTier) {
+          const rec = data.estimatePortal.options.find(o => o.recommended);
+          selectedOptionTier = (rec || data.estimatePortal.options[0]).tier;
+        }
         render(data);
       } catch (e) {
         root.innerHTML = `<div class="error-box">Connection error</div>`;
@@ -208,11 +265,119 @@
       document.getElementById('lightbox').style.display = 'flex';
     }
 
+    function selectEstimateTier(tier) {
+      selectedOptionTier = tier;
+      document.querySelectorAll('.opt-card').forEach(el => {
+        el.classList.toggle('selected', el.dataset.tier === tier);
+      });
+    }
+
+    function initSignaturePad() {
+      sigCanvas = document.getElementById('sigCanvas');
+      if (!sigCanvas) return;
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = sigCanvas.getBoundingClientRect();
+      sigCanvas.width = Math.max(300, Math.floor(rect.width * ratio));
+      sigCanvas.height = Math.floor(155 * ratio);
+      sigCtx = sigCanvas.getContext('2d');
+      sigCtx.scale(ratio, ratio);
+      sigCtx.lineWidth = 2.6;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+      sigCtx.strokeStyle = '#0f172a';
+      sigHasInk = false;
+
+      const getPos = (e) => {
+        const r = sigCanvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      };
+      const start = (e) => {
+        e.preventDefault();
+        sigDrawing = true;
+        const p = getPos(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!sigDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        sigCtx.lineTo(p.x, p.y);
+        sigCtx.stroke();
+        sigHasInk = true;
+      };
+      const end = () => { sigDrawing = false; };
+
+      sigCanvas.addEventListener('mousedown', start);
+      sigCanvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      sigCanvas.addEventListener('touchstart', start, { passive: false });
+      sigCanvas.addEventListener('touchmove', move, { passive: false });
+      sigCanvas.addEventListener('touchend', end);
+    }
+
+    function clearSignature() {
+      if (!sigCanvas || !sigCtx) return;
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      sigHasInk = false;
+    }
+
+    async function submitEstimateApproval() {
+      const t = i18n[lang];
+      const errEl = document.getElementById('estErr');
+      const btn = document.getElementById('estSubmitBtn');
+      const signerName = (document.getElementById('signerName')?.value || '').trim();
+      errEl.style.display = 'none';
+
+      if (signerName.length < 2) {
+        errEl.textContent = t.estNeedName;
+        errEl.style.display = 'block';
+        return;
+      }
+      if (!sigHasInk || !sigCanvas) {
+        errEl.textContent = t.estNeedSig;
+        errEl.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t.estSending;
+      try {
+        const sigDataUrl = sigCanvas.toDataURL('image/png');
+        const resp = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': API_KEY },
+          body: JSON.stringify({
+            action: 'approve_estimate',
+            token,
+            phonePin: savedPin,
+            selectedTier: selectedOptionTier || 'standard',
+            signerName,
+            signatureBase64: sigDataUrl
+          })
+        });
+        const res = await resp.json();
+        if (!resp.ok || !res.ok) {
+          throw new Error(res.error || 'Approval error');
+        }
+        await fetchPortal(savedPin);
+      } catch (e) {
+        errEl.textContent = e.message || 'Error';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = t.estApproveBtn;
+      }
+    }
+
     function render(data) {
       const t = i18n[lang];
       const root = document.getElementById('mainContent');
       if (data.company && data.company.name) {
-        document.getElementById('companyBadge').textContent = '❄️ ' + data.company.name.toUpperCase();
+        const rawName = String(data.company.name).trim();
+        const displayCompany = (rawName && !/hvac\s*by\s*oscar/i.test(rawName)) ? rawName : 'ROLTEK INC.';
+        document.getElementById('companyBadge').textContent = '❄️ ' + displayCompany.toUpperCase();
+        document.title = displayCompany + (lang === 'en' ? ' – Service Tracking' : ' – Seguimiento de Servicio');
       }
 
       if (data.requiresPin && !data.verified) {
@@ -232,6 +397,7 @@
       const st = job.status || 'scheduled';
       const stLabel = t.statuses[st] || st;
       const isCanceled = st === 'canceled';
+      const isEstimate = st === 'estimate';
       const s1Done = !isCanceled;
       const s2Done = st === 'in_progress' || st === 'completed';
       const s3Done = st === 'completed';
@@ -244,7 +410,7 @@
           </div>
           <span class="status-pill st-${esc(st)}">${esc(stLabel)}</span>
         </div>
-        ${isCanceled ? '' : `
+        ${(isCanceled || isEstimate) ? '' : `
         <div class="stepper">
           <div class="step ${s1Done ? 'done' : ''}"><div class="dot">${s1Done ? '✅' : '🕒'}</div><div class="lbl">${esc(t.steps[0])}</div></div>
           <div class="step ${s2Done ? (st === 'in_progress' ? 'active' : 'done') : ''}"><div class="dot">${s2Done ? '🔧' : '⏳'}</div><div class="lbl">${esc(t.steps[1])}</div></div>
@@ -268,10 +434,62 @@
         html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.problem)}</div><div class="text-block">${esc(job.problem)}</div></div>`;
       }
       if (job.diagnosis) {
-        html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.diagnosis)}</div><div class="text-block">${esc(job.diagnosis)}</div></div>`;
+        const cleanDiag = String(job.diagnosis).replace(/\[[^\]]+\]/g, '').trim();
+        if (cleanDiag) {
+          html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.diagnosis)}</div><div class="text-block">${esc(cleanDiag)}</div></div>`;
+        }
       }
       if (job.workDone) {
         html += `<div style="margin-top:14px;"><div class="sec-title">${esc(t.workDone)}</div><div class="text-block">${esc(job.workDone)}</div></div>`;
+      }
+
+      // Digital Estimate Approval + Good / Better / Best Selector + Signature Pad
+      const ep = data.estimatePortal;
+      if (ep && ep.isEstimate) {
+        if (ep.approved) {
+          const dtStr = ep.approvedAt ? new Date(ep.approvedAt).toLocaleString() : '';
+          html += `
+            <div class="ok-box">
+              <div style="font-weight:900;font-size:15.5px;margin-bottom:6px;">${esc(t.estApprovedTitle)}</div>
+              ${ep.selectedTitle ? `<div class="kv"><span class="k">${esc(t.estOptionChosen)}</span><span class="v">${esc(ep.selectedTitle)}</span></div>` : ''}
+              <div class="kv"><span class="k">${esc(t.total)}</span><span class="v">${fmtMoney(ep.selectedPrice)}</span></div>
+              ${ep.signerName ? `<div class="kv"><span class="k">${esc(t.estSignedBy)}</span><span class="v">${esc(ep.signerName)}</span></div>` : ''}
+              ${dtStr ? `<div style="font-size:11.5px;color:var(--muted);margin-top:6px;">🕒 ${esc(dtStr)}</div>` : ''}
+              ${ep.signatureBase64 ? `<div class="sig-preview"><img src="${esc(ep.signatureBase64)}" alt="Signature"></div>` : ''}
+            </div>
+          `;
+        } else if (Array.isArray(ep.options) && ep.options.length > 0) {
+          html += `
+            <div class="est-box">
+              <div class="sec-title">✍️ ${esc(t.estTitle)}</div>
+              <p style="font-size:12.5px;color:var(--muted);">${esc(t.estChoose)}</p>
+              ${ep.options.map(opt => `
+                <div class="opt-card ${selectedOptionTier === opt.tier ? 'selected' : ''}" data-tier="${esc(opt.tier)}" onclick="selectEstimateTier('${esc(opt.tier)}')">
+                  <div class="opt-head">
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                      <span class="opt-tier">${esc(t.tiers[opt.tier] || opt.tier)}</span>
+                      ${opt.recommended ? `<span class="opt-rec">${esc(t.estRec)}</span>` : ''}
+                    </div>
+                    <span class="opt-price">${fmtMoney(opt.price)}</span>
+                  </div>
+                  <div style="font-weight:800;font-size:14.5px;margin-top:6px;">${esc(opt.title)}</div>
+                  ${opt.description ? `<div class="opt-desc">${esc(opt.description)}</div>` : ''}
+                </div>
+              `).join('')}
+              <div style="margin-top:14px;">
+                <label style="font-size:12px;font-weight:700;color:var(--muted);">${esc(t.estNameLabel)}</label>
+                <input id="signerName" class="text-input" type="text" placeholder="${esc(t.estNamePh)}" value="${esc(data.customer?.fullName || '')}">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                  <label style="font-size:12px;font-weight:700;color:var(--muted);">${esc(t.estSignLabel)}</label>
+                  <button type="button" onclick="clearSignature()" style="background:none;border:none;color:var(--cyan);font-size:12px;font-weight:700;cursor:pointer;">${esc(t.estClear)}</button>
+                </div>
+                <div class="sig-wrap"><canvas id="sigCanvas" class="sig-canvas"></canvas></div>
+                <div id="estErr" class="error-box" style="display:none;"></div>
+                <button id="estSubmitBtn" class="btn-green" style="margin-top:10px;" onclick="submitEstimateApproval()">${esc(t.estApproveBtn)}</button>
+              </div>
+            </div>
+          `;
+        }
       }
 
       if (Array.isArray(data.materials) && data.materials.length > 0) {
@@ -283,7 +501,7 @@
         html += `</div>`;
       }
 
-      if (data.invoice) {
+      if (data.invoice && !isEstimate) {
         const inv = data.invoice;
         const bal = Math.max(0, Number(inv.totalAmount || 0) - Number(inv.paidAmount || 0));
         html += `
@@ -317,6 +535,10 @@
         </div>
       `;
       root.innerHTML = html;
+
+      if (ep && ep.isEstimate && !ep.approved) {
+        setTimeout(initSignaturePad, 30);
+      }
     }
 
     setLang(lang);

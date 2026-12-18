@@ -1,325 +1,510 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HVAC By Oscar – Book AC Service Appointment</title>
+  <title>ROLTEK INC. – Verified Service Booking</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f172a;
-      --card-bg: #1e293b;
-      --primary-blue: #2563eb;
-      --accent-cyan: #06b6d4;
-      --accent-orange: #f97316;
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
-      --success-green: #10b981;
-      --error-red: #ef4444;
+      --bg-deep: #070d1b;
+      --bg-mid: #0e1830;
+      --card-bg: rgba(19, 29, 52, 0.92);
+      --input-bg: #0a1224;
+      --primary: #2563eb;
+      --cyan: #06b6d4;
+      --orange: #f97316;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-white); display: flex; justify-content: center; min-height: 100vh; padding: 16px; }
-    .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
-    
-    /* Top Bar with Language Selector */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
-    .logo-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(6,182,212,0.2)); border: 1px solid var(--accent-cyan); padding: 6px 14px; border-radius: 30px; font-weight: 700; font-size: 13px; color: var(--accent-cyan); }
-    .lang-switcher { display: flex; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 3px; gap: 2px; }
-    .lang-btn { background: transparent; border: none; color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 16px; cursor: pointer; transition: all 0.2s; }
-    .lang-btn.active { background-color: var(--primary-blue); color: white; box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 48px; }
 
-    .header { text-align: center; padding: 10px 0; }
-    .header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
-    .header p { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
-    .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .section-title { font-size: 13px; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.5px; }
+    /* Top Bar */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(6,182,212,0.18));
+      border: 1px solid rgba(6,182,212,0.5);
+      padding: 7px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 13px; color: #67e8f9;
+      box-shadow: 0 6px 20px rgba(6,182,212,0.16);
+    }
+    .lang-switcher { display: flex; background: var(--card-bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .lang-btn { background: transparent; border: none; color: var(--muted); font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.18s; }
+    .lang-btn.active { background: linear-gradient(135deg, var(--primary), var(--cyan)); color: #fff; }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, rgba(30,58,138,0.55) 0%, rgba(15,23,42,0.92) 100%);
+      border: 1px solid rgba(96,165,250,0.32);
+      border-radius: 22px; padding: 20px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.35);
+    }
+    .trust-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 23px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.2; }
+    .hero p { color: #cbd5e1; font-size: 13px; margin-top: 6px; line-height: 1.45; }
+    .call-strip {
+      display: none; margin-top: 12px; padding-top: 12px;
+      border-top: 1px solid rgba(148,163,184,0.18);
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .call-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 10px; text-decoration: none;
+      background: rgba(249,115,22,0.16); border: 1px solid rgba(249,115,22,0.45);
+      color: #fdba74; font-weight: 800; font-size: 12.5px;
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px;
+      display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.24);
+    }
+    .sec-head { display: flex; align-items: center; gap: 8px; }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: #fff;
+    }
+    .sec-title { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #7dd3fc; }
+
+    .badge-auto {
+      display: none; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45);
+      color: #6ee7b7; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
+    }
+    .shield-note {
+      background: rgba(37,99,235,0.12); border: 1px solid rgba(96,165,250,0.32);
+      color: #bfdbfe; padding: 9px 12px; border-radius: 12px; font-size: 11.5px; line-height: 1.45;
+    }
+
     .form-group { display: flex; flex-direction: column; gap: 5px; }
-    label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    input, select, textarea { width: 100%; background-color: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; color: var(--text-white); font-size: 14px; outline: none; transition: border-color 0.2s; }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary-blue); }
-    .badge-auto { background: rgba(16,185,129,0.15); border: 1px solid var(--success-green); color: var(--success-green); padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
-    .grid-dates { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
-    .date-btn { background-color: #0f172a; border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; transition: all 0.2s; }
-    .date-btn.active { border-color: var(--primary-blue); background-color: var(--primary-blue); font-weight: 700; }
-    .date-btn .day { font-size: 11px; opacity: 0.8; }
-    .date-btn .date { font-size: 13px; font-weight: 700; margin-top: 2px; }
-    .service-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
-    .service-card { background-color: #0f172a; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 4px; }
-    .service-card.active { border-color: var(--accent-orange); background: rgba(249,115,22,0.15); }
-    .service-card .icon { font-size: 18px; }
-    .service-card .title { font-size: 12px; font-weight: 700; }
-    .btn-submit { background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan)); color: white; border: none; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(37,99,235,0.4); transition: transform 0.1s; }
-    .btn-submit:active { transform: scale(0.98); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 420px) { .row-2 { grid-template-columns: 1fr; } }
+    label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+    input, select, textarea {
+      width: 100%; background: var(--input-bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 13px; color: var(--text); font-size: 14px; outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6,182,212,0.16); }
+
+    /* Role & Option Chips */
+    .pill-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pill-btn {
+      background: var(--input-bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer;
+      color: var(--muted); font-size: 12px; font-weight: 700; transition: all 0.18s;
+    }
+    .pill-btn.active {
+      border-color: var(--cyan); background: rgba(6,182,212,0.16); color: #fff;
+      box-shadow: 0 4px 14px rgba(6,182,212,0.2);
+    }
+    .date-btn .day { font-size: 10.5px; opacity: 0.85; letter-spacing: 0.4px; }
+    .date-btn .date { font-size: 13.5px; font-weight: 800; margin-top: 2px; color: #fff; }
+
+    /* Issue Cards */
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .service-card {
+      background: var(--input-bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px; cursor: pointer; transition: all 0.18s;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .service-card.active { border-color: var(--orange); background: rgba(249,115,22,0.16); box-shadow: 0 4px 14px rgba(249,115,22,0.18); }
+    .service-card .icon { font-size: 20px; }
+    .service-card .title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+
+    /* Optional Photo Upload */
+    .photo-box {
+      border: 1.5px dashed rgba(96,165,250,0.45); border-radius: 14px;
+      padding: 12px; background: rgba(15,23,42,0.65); text-align: center; cursor: pointer;
+    }
+    .photo-preview { display: none; margin-top: 8px; position: relative; }
+    .photo-preview img { width: 100%; max-height: 170px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .photo-remove {
+      margin-top: 6px; background: rgba(239,68,68,0.18); color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.45); border-radius: 8px; padding: 4px 10px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Inline Error */
+    .inline-err {
+      display: none; background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.5);
+      color: #fecaca; padding: 11px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-submit {
+      width: 100%; border: none; border-radius: 14px; padding: 16px;
+      font-size: 15.5px; font-weight: 800; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      box-shadow: 0 10px 26px rgba(37,99,235,0.42);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn-submit:active { transform: scale(0.985); }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
-    .modal { background-color: var(--card-bg); border-radius: 20px; padding: 28px; max-width: 380px; text-align: center; display: flex; flex-direction: column; gap: 14px; }
-    .modal.success { border: 1px solid var(--success-green); }
-    .modal.error { border: 1px solid var(--error-red); }
-    .modal .big-icon { font-size: 48px; }
-    .status-msg { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 8px; }
+    .btn-wa {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 13px; padding: 14px; text-decoration: none;
+      font-size: 14.5px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 8px 20px rgba(16,185,129,0.35);
+    }
+    .btn-ghost {
+      width: 100%; background: transparent; color: #cbd5e1;
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Ticket Confirmation Screen */
+    .ticket-screen { display: none; }
+    .ticket-code {
+      margin: 12px auto; padding: 12px 18px; border-radius: 14px;
+      background: rgba(16,185,129,0.14); border: 1.5px solid rgba(16,185,129,0.55);
+      font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #6ee7b7; text-align: center;
+    }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; pointer-events: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Bar: Logo & Bilingual Switcher -->
+    <!-- Top Bar -->
     <div class="top-bar">
-      <div class="logo-badge">❄️ HVAC BY OSCAR</div>
+      <div class="brand-pill" id="brandBadge">❄️ ROLTEK INC.</div>
       <div class="lang-switcher">
-        <button class="lang-btn active" id="btnLangEn" onclick="setLanguage('en')">🇺🇸 EN</button>
-        <button class="lang-btn" id="btnLangEs" onclick="setLanguage('es')">🇪🇸 ES</button>
+        <button class="lang-btn active" id="btnLangEs" onclick="setLanguage('es')">🇪🇸 ES</button>
+        <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">🇺🇸 EN</button>
       </div>
     </div>
 
-    <!-- Header Section -->
-    <div class="header">
-      <h1 id="txtTitle">Request AC Service</h1>
-      <p id="txtSubtitle">Submit the form and your appointment will be dispatched directly to Oscar</p>
-    </div>
-
-    <!-- Customer & Address Card -->
-    <div class="card">
-      <div class="section-title" id="txtSecLocation">📍 Service Location</div>
-      <div id="autoBadge" class="badge-auto" style="display:none;">✨ Equipment detected automatically via QR sticker</div>
-      <div class="form-group">
-        <label id="lblAddress">Property Address *</label>
-        <input type="text" id="addressInput" placeholder="e.g. 100 Brickell Ave, Miami FL" required>
-      </div>
-      <div class="form-group">
-        <label id="lblApt">Apt / Suite / Unit</label>
-        <input type="text" id="aptInput" placeholder="e.g. Apt 4B">
-      </div>
-      <div class="form-group">
-        <label id="lblPhone">Contact Phone Number *</label>
-        <input type="tel" id="phoneInput" placeholder="e.g. (305) 555-0199" required>
-      </div>
-      <div class="form-group">
-        <label id="lblName">Your Name</label>
-        <input type="text" id="nameInput" placeholder="e.g. John Smith">
-      </div>
-      <div class="form-group">
-        <label id="lblEquipment">HVAC Brand / Unit</label>
-        <input type="text" id="equipmentInput" placeholder="e.g. Carrier 4-Ton Condenser" readonly>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="trust-chip" id="txtTrustChip">🛡️ Solicitud Verificada • Confirmación Antes de Enviar Técnico</div>
+      <h1 id="txtTitle">Solicitar Servicio Técnico HVAC</h1>
+      <p id="txtSubtitle">Completa los datos para agendar tu visita. Para tu seguridad, siempre confirmamos contigo por teléfono o WhatsApp antes de despachar un técnico.</p>
+      <div class="call-strip" id="callStrip">
+        <span style="font-size:12px;color:#cbd5e1;font-weight:600;" id="txtUrgentCall">¿Emergencia? Llama directo:</span>
+        <a class="call-link" id="companyCallLink" href="#">📞 —</a>
       </div>
     </div>
 
-    <!-- Preferred Time Card -->
-    <div class="card">
-      <div class="section-title" id="txtSecWhen">📅 When Do You Need Service?</div>
-      <div class="grid-dates">
-        <div class="date-btn active" id="btnDate0" onclick="pickDate(0)"><div class="day" id="lblDay0">TODAY</div><div class="date" id="d0">--</div></div>
-        <div class="date-btn" id="btnDate1" onclick="pickDate(1)"><div class="day" id="lblDay1">TOMORROW</div><div class="date" id="d1">--</div></div>
-        <div class="date-btn" id="btnDate2" onclick="pickDate(2)"><div class="day" id="lblDay2">DAY AFTER</div><div class="date" id="d2">--</div></div>
+    <!-- Main Form -->
+    <div id="bookingFormWrap" style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Hidden Honeypot (anti-bot) -->
+      <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off">
+
+      <!-- Step 1: Contact & Identity -->
+      <div class="card">
+        <div class="sec-head">
+          <span class="step-num">1</span>
+          <div class="sec-title" id="txtSec1">Contacto y Ubicación</div>
+        </div>
+        <div id="autoBadge" class="badge-auto">✨ <span id="autoBadgeText">Equipo detectado desde sticker QR</span></div>
+        <div class="shield-note" id="txtShieldNote">🔒 Por seguridad y privacidad, tu número de teléfono nunca se guarda en el código QR. Ingresa tu teléfono real para verificar tu solicitud.</div>
+
+        <div class="form-group">
+          <label id="lblRole">¿Quién solicita el servicio?</label>
+          <div class="pill-grid-3">
+            <div class="pill-btn active" data-role="owner" onclick="pickRole('owner')" id="roleOwner">🏠 Propietario</div>
+            <div class="pill-btn" data-role="manager" onclick="pickRole('manager')" id="roleManager">🏢 Manager</div>
+            <div class="pill-btn" data-role="tenant" onclick="pickRole('tenant')" id="roleTenant">🔑 Inquilino</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label id="lblName">Nombre Completo *</label>
+            <input type="text" id="nameInput" placeholder="Ej: Carlos Méndez" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label id="lblPhone">Teléfono Celular (10 dígitos) *</label>
+            <input type="tel" id="phoneInput" placeholder="(310) 555-0199" autocomplete="tel" oninput="formatPhone(this)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="lblAddress">Dirección de la Propiedad *</label>
+          <input type="text" id="addressInput" placeholder="Ej: 1450 Sunset Blvd, Los Angeles CA" autocomplete="street-address">
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label id="lblApt">Apto / Suite / Unidad</label>
+            <input type="text" id="aptInput" placeholder="Ej: Apt 4B / RTU #2">
+          </div>
+          <div class="form-group">
+            <label id="lblEquipment">Equipo / Marca HVAC</label>
+            <input type="text" id="equipmentInput" placeholder="Ej: Carrier 4-Ton">
+          </div>
+        </div>
       </div>
-      <div class="form-group">
-        <label id="lblTimeSlot">Preferred Time Window</label>
-        <select id="timeSlotInput">
-          <option value="Morning (8AM - 12PM)" id="optSlotMorning">Morning (8:00 AM - 12:00 PM)</option>
-          <option value="Afternoon (12PM - 5PM)" id="optSlotAfternoon">Afternoon (12:00 PM - 5:00 PM)</option>
-          <option value="Emergency 24/7" id="optSlotEmergency">🔥 Emergency 24/7 Immediate Dispatch</option>
-        </select>
+
+      <!-- Step 2: Issue & Optional Photo Proof -->
+      <div class="card">
+        <div class="sec-head">
+          <span class="step-num">2</span>
+          <div class="sec-title" id="txtSec2">Problema y Foto Opcional</div>
+        </div>
+        <div class="service-grid">
+          <div class="service-card active" onclick="pickSvc(0)"><div class="icon">❄️</div><div class="title" id="svc0">No Enfría / Falla</div></div>
+          <div class="service-card" onclick="pickSvc(1)"><div class="icon">🔥</div><div class="title" id="svc1">Calefacción / Furnace</div></div>
+          <div class="service-card" onclick="pickSvc(2)"><div class="icon">🧹</div><div class="title" id="svc2">Mantenimiento / Limpieza</div></div>
+          <div class="service-card" onclick="pickSvc(3)"><div class="icon">⚡</div><div class="title" id="svc3">Eléctrico / Fuga / Ruido</div></div>
+        </div>
+        <div class="form-group">
+          <label id="lblNotes">Describe brevemente lo que sucede</label>
+          <textarea id="notesInput" rows="2" placeholder="Ej: El termostato marca 82°F y el compresor no arranca..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label id="lblPhoto">📸 Foto del Termostato o Equipo (Opcional — acelera verificación)</label>
+          <div class="photo-box" onclick="document.getElementById('photoFile').click()">
+            <div style="font-size:12.5px;font-weight:700;color:#93c5fd;" id="txtPhotoTap">Toca aquí para tomar o subir una foto</div>
+            <input type="file" id="photoFile" accept="image/*" capture="environment" style="display:none;" onchange="handlePhoto(event)">
+          </div>
+          <div class="photo-preview" id="photoPreviewWrap">
+            <img id="photoPreviewImg" src="" alt="Preview">
+            <div style="text-align:right;">
+              <button type="button" class="photo-remove" onclick="clearPhoto()" id="btnRemovePhoto">✕ Quitar Foto</button>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- Step 3: Preferred Schedule -->
+      <div class="card">
+        <div class="sec-head">
+          <span class="step-num">3</span>
+          <div class="sec-title" id="txtSec3">¿Cuándo Necesitas la Visita?</div>
+        </div>
+        <div class="pill-grid-3">
+          <div class="pill-btn date-btn active" onclick="pickDate(0)"><div class="day" id="lblDay0">HOY</div><div class="date" id="d0">--</div></div>
+          <div class="pill-btn date-btn" onclick="pickDate(1)"><div class="day" id="lblDay1">MAÑANA</div><div class="date" id="d1">--</div></div>
+          <div class="pill-btn date-btn" onclick="pickDate(2)"><div class="day" id="lblDay2">PASADO</div><div class="date" id="d2">--</div></div>
+        </div>
+        <div class="form-group">
+          <label id="lblTimeSlot">Horario Preferido</label>
+          <select id="timeSlotInput">
+            <option value="Morning (8:00 AM - 12:00 PM)" id="optSlot0">Mañana (8:00 AM - 12:00 PM)</option>
+            <option value="Afternoon (12:00 PM - 5:00 PM)" id="optSlot1">Tarde (12:00 PM - 5:00 PM)</option>
+            <option value="Emergency 24/7" id="optSlot2">🔥 Emergencia 24/7 (Prioridad)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inline-err" id="inlineError"></div>
+      <button class="btn-submit" id="btnSubmit" onclick="sendBooking()">🛡️ Enviar Solicitud Verificada</button>
     </div>
 
-    <!-- Service Issue Card -->
-    <div class="card">
-      <div class="section-title" id="txtSecProblem">🛠️ Service Needed</div>
-      <div class="service-grid">
-        <div class="service-card active" onclick="pickSvc(0)"><div class="icon">❄️</div><div class="title" id="svc0">Not Cooling</div></div>
-        <div class="service-card" onclick="pickSvc(1)"><div class="icon">🧹</div><div class="title" id="svc1">Maintenance</div></div>
-        <div class="service-card" onclick="pickSvc(2)"><div class="icon">🧪</div><div class="title" id="svc2">Freon Recharge</div></div>
-        <div class="service-card" onclick="pickSvc(3)"><div class="icon">⚡</div><div class="title" id="svc3">Electrical / Fan</div></div>
+    <!-- Confirmation Ticket Screen -->
+    <div class="card ticket-screen" id="ticketScreen">
+      <div style="text-align:center;">
+        <div style="font-size:46px;">✅</div>
+        <h2 style="font-size:21px;font-weight:800;margin-top:6px;" id="txtDoneTitle">¡Solicitud Recibida!</h2>
+        <p style="font-size:13px;color:#cbd5e1;margin-top:6px;line-height:1.45;" id="txtDoneSub">
+          Guarda tu código de confirmación. Te contactaremos por teléfono o WhatsApp antes de enviar un técnico.
+        </p>
+        <div class="ticket-code" id="ticketCodeDisplay">HVAC-0000</div>
       </div>
-      <div class="form-group">
-        <label id="lblNotes">Describe What's Happening</label>
-        <textarea id="notesInput" rows="2" placeholder="e.g. Making unusual noise and not cooling..."></textarea>
-      </div>
-    </div>
-
-    <!-- Submit Button -->
-    <button class="btn-submit" id="btnSubmit" onclick="sendBooking()">📲 Dispatch Appointment to Oscar</button>
-    <div class="status-msg" id="statusMsg"></div>
-  </div>
-
-  <!-- Success Modal -->
-  <div class="modal-overlay" id="successModal">
-    <div class="modal success">
-      <div class="big-icon">✅</div>
-      <h2 id="txtSuccessTitle">Appointment Dispatched!</h2>
-      <p id="txtSuccessMsg">Your service request has been sent directly to <strong>HVAC By Oscar</strong>. We will contact you promptly to confirm your appointment.</p>
-      <button class="btn-submit" onclick="document.getElementById('successModal').style.display='none'" id="btnSuccessClose">Got It</button>
-    </div>
-  </div>
-
-  <!-- Error Modal -->
-  <div class="modal-overlay" id="errorModal">
-    <div class="modal error">
-      <div class="big-icon">⚠️</div>
-      <h2 id="txtErrorTitle">Connection Notice</h2>
-      <p id="errorMsg">Could not transmit request. You can call directly to the phone number printed on the QR sticker.</p>
-      <button class="btn-submit" onclick="document.getElementById('errorModal').style.display='none'" id="btnErrorClose">Close</button>
+      <a class="btn-wa" id="btnVerifyWa" href="#" target="_blank" rel="noopener">💬 Confirmar Ahora por WhatsApp (Más Rápido)</a>
+      <button class="btn-ghost" onclick="resetForm()" id="btnNewReq">Enviar otra solicitud</button>
     </div>
   </div>
 
   <script>
-    // Bilingual Dictionary
+    const ENDPOINT = 'https://uexaijyssbqmtazxyzyb.supabase.co/functions/v1/qr-booking';
+    const API_KEY = 'sb_publishable_vl7hABO65VbBueZdUF1pTg_UOy6BsJx';
+    const pageOpenedAt = Date.now();
+
+    const p = new URLSearchParams(location.search);
+    const wsId = (p.get('ws') || '').trim();
+    const legacyBin = (p.get('bin') || '').trim();
+    const stickerCid = parseInt(p.get('cid') || '0', 10) || 0;
+
+    let currentLang = (p.get('lang') === 'en' || p.get('lang') === 'es')
+      ? p.get('lang')
+      : (localStorage.getItem('hvac_lang') || (navigator.language && navigator.language.startsWith('es') ? 'es' : 'en'));
+    let selectedRole = 'owner';
+    let selectedDateIdx = 0;
+    let selectedSvcIdx = 0;
+    let photoBase64 = null;
+    let companyName = 'ROLTEK INC.';
+    let companyPhone = '';
+
     const i18n = {
-      en: {
-        pageTitle: "HVAC By Oscar – Book AC Service Appointment",
-        title: "Request AC Service",
-        subtitle: "Submit the form and your appointment will be dispatched directly to Oscar",
-        secLocation: "📍 Service Location",
-        autoBadge: "✨ Equipment detected automatically via QR sticker",
-        lblAddress: "Property Address *",
-        phAddress: "e.g. 100 Brickell Ave, Miami FL",
-        lblApt: "Apt / Suite / Unit",
-        phApt: "e.g. Apt 4B",
-        lblPhone: "Contact Phone Number *",
-        phPhone: "e.g. (305) 555-0199",
-        lblName: "Your Name",
-        phName: "e.g. John Smith",
-        lblEquipment: "HVAC Brand / Unit",
-        secWhen: "📅 When Do You Need Service?",
-        days: ["TODAY", "TOMORROW", "DAY AFTER"],
-        lblTimeSlot: "Preferred Time Window",
-        slots: [
-          "Morning (8:00 AM - 12:00 PM)",
-          "Afternoon (12:00 PM - 5:00 PM)",
-          "🔥 Emergency 24/7 Immediate Dispatch"
-        ],
-        secProblem: "🛠️ Service Needed",
-        services: ["Not Cooling / Fails", "Maintenance / Tune-Up", "Freon Recharge", "Electrical / Capacitor"],
-        lblNotes: "Describe What's Happening",
-        phNotes: "e.g. Making unusual noise and not cooling...",
-        btnSubmit: "📲 Dispatch Appointment to Oscar",
-        btnSending: "⏳ Dispatching to Oscar...",
-        statusConnecting: "Connecting with Oscar's dispatch system...",
-        valRequired: "Please enter your Address and Contact Phone Number.",
-        successTitle: "Appointment Dispatched!",
-        successMsg: "Your service request has been sent directly to <strong>HVAC By Oscar</strong>. We will contact you promptly to confirm your appointment.",
-        successClose: "Got It",
-        errorTitle: "Connection Notice",
-        errorClose: "Close"
-      },
       es: {
-        pageTitle: "HVAC By Oscar – Solicitar Cita de Servicio",
-        title: "Solicitar Servicio de Aire",
-        subtitle: "Completa el formulario y tu cita llegará directo a Oscar",
-        secLocation: "📍 Datos del Servicio",
-        autoBadge: "✨ Equipo detectado automáticamente por sticker QR",
-        lblAddress: "Dirección del Inmueble *",
-        phAddress: "Ej: 100 Brickell Ave, Miami FL",
-        lblApt: "Apto / Suite / Unidad",
-        phApt: "Ej: Apt 4B",
-        lblPhone: "Teléfono de Contacto *",
-        phPhone: "Ej: (305) 555-0199",
-        lblName: "Tu Nombre",
-        phName: "Ej: Juan Pérez",
-        lblEquipment: "Equipo / Marca",
-        secWhen: "📅 ¿Cuándo lo Necesitas?",
-        days: ["HOY", "MAÑANA", "PASADO"],
-        lblTimeSlot: "Franja Horaria",
-        slots: [
-          "Mañana (8:00 AM - 12:00 PM)",
-          "Tarde (12:00 PM - 5:00 PM)",
-          "🔥 Urgencia 24/7 Inmediata"
-        ],
-        secProblem: "🛠️ Tipo de Problema",
-        services: ["No Enfría / Falla", "Mantenimiento Preventivo", "Recarga de Freón", "Capacitor / Eléctrico"],
-        lblNotes: "Descripción del Problema",
-        phNotes: "Ej: Hace ruido y no enfría bien...",
-        btnSubmit: "📲 Enviar Solicitud de Cita a Oscar",
-        btnSending: "⏳ Transmitiendo a Oscar...",
-        statusConnecting: "Conectando con el sistema de Oscar...",
-        valRequired: "Por favor completa la Dirección y el Teléfono de Contacto.",
-        successTitle: "¡Solicitud Enviada!",
-        successMsg: "Tu cita ha sido transmitida directamente a la computadora de <strong>HVAC By Oscar</strong>. Te contactaremos pronto para confirmar.",
-        successClose: "Entendido",
-        errorTitle: "Aviso de Conexión",
-        errorClose: "Cerrar"
+        pageTitle: () => `${companyName} – Solicitud Verificada de Servicio`,
+        trustChip: '🛡️ Solicitud Verificada • Confirmación Antes de Enviar Técnico',
+        title: 'Solicitar Servicio Técnico HVAC',
+        subtitle: () => `Completa los datos para agendar tu visita con ${companyName}. Para tu seguridad, siempre confirmamos contigo por teléfono o WhatsApp antes de enviar un técnico.`,
+        urgentCall: '¿Emergencia? Llama directo:',
+        sec1: 'Contacto y Ubicación',
+        autoBadge: 'Equipo detectado automáticamente desde código QR',
+        shieldNote: '🔒 Por seguridad y privacidad, tu teléfono nunca se imprime en el QR. Ingresa tu número real para validar tu solicitud.',
+        lblRole: '¿Quién solicita el servicio?',
+        roles: ['🏠 Propietario', '🏢 Manager', '🔑 Inquilino'],
+        lblName: 'Nombre Completo *',
+        phName: 'Ej: Carlos Méndez',
+        lblPhone: 'Celular de Contacto (10 dígitos) *',
+        lblAddress: 'Dirección de la Propiedad *',
+        phAddress: 'Ej: 1450 Sunset Blvd, Los Angeles CA',
+        lblApt: 'Apto / Suite / Unidad',
+        phApt: 'Ej: Apt 4B / RTU #2',
+        lblEquipment: 'Equipo / Marca HVAC',
+        sec2: 'Problema y Foto Opcional',
+        services: ['No Enfría / Falla', 'Calefacción / Furnace', 'Mantenimiento / Limpieza', 'Eléctrico / Fuga / Ruido'],
+        lblNotes: 'Describe brevemente lo que sucede',
+        phNotes: 'Ej: El termostato marca 82°F y el equipo no enfría...',
+        lblPhoto: '📸 Foto del Termostato o Equipo (Opcional — ayuda a verificar rápido)',
+        photoTap: 'Toca aquí para tomar o subir una foto',
+        removePhoto: '✕ Quitar Foto',
+        sec3: '¿Cuándo Necesitas la Visita?',
+        days: ['HOY', 'MAÑANA', 'PASADO'],
+        lblTimeSlot: 'Horario Preferido',
+        slots: ['Mañana (8:00 AM - 12:00 PM)', 'Tarde (12:00 PM - 5:00 PM)', '🔥 Emergencia 24/7 (Prioridad)'],
+        btnSubmit: () => `🛡️ Enviar Solicitud de Cita a ${companyName}`,
+        btnSending: () => `⏳ Verificando y enviando a ${companyName}...`,
+        errRequired: 'Por favor ingresa tu Nombre, un Celular válido de 10 dígitos y la Dirección.',
+        errMissingLink: 'Este enlace no está vinculado a un código QR válido de la empresa.',
+        errRateLimit: 'Ya recibimos varias solicitudes desde tu dispositivo en la última hora. Por favor llámanos directo.',
+        doneTitle: '¡Solicitud Recibida!',
+        doneSub: () => `Guarda tu código de confirmación. El equipo de ${companyName} confirmará contigo por teléfono o WhatsApp antes de enviar un técnico.`,
+        btnVerifyWa: '💬 Verificar Ahora por WhatsApp (Prioridad)',
+        btnNewReq: 'Enviar otra solicitud',
+        waVerifyMsg: (code, name, addr) => `Hola ${companyName}, confirmo mi solicitud de servicio HVAC.\nCódigo: ${code}\nNombre: ${name}\nDirección: ${addr}`
+      },
+      en: {
+        pageTitle: () => `${companyName} – Verified Service Booking`,
+        trustChip: '🛡️ Verified Request • Confirmed Before Sending Technician',
+        title: 'Request HVAC Technical Service',
+        subtitle: () => `Submit your details below to schedule your visit with ${companyName}. For your safety and accuracy, our office always confirms with you by phone or WhatsApp before sending a technician.`,
+        urgentCall: 'Emergency? Call directly:',
+        sec1: 'Contact & Property Location',
+        autoBadge: 'Equipment automatically detected from QR code',
+        shieldNote: '🔒 For privacy & security, your phone number is never stored inside the QR code. Enter your real phone number to verify your request.',
+        lblRole: 'Who is requesting service?',
+        roles: ['🏠 Homeowner', '🏢 Manager', '🔑 Tenant'],
+        lblName: 'Full Name *',
+        phName: 'e.g. John Smith',
+        lblPhone: 'Mobile Phone (10 digits) *',
+        lblAddress: 'Property Address *',
+        phAddress: 'e.g. 1450 Sunset Blvd, Los Angeles CA',
+        lblApt: 'Apt / Suite / Unit',
+        phApt: 'e.g. Apt 4B / RTU #2',
+        lblEquipment: 'HVAC Equipment / Brand',
+        sec2: 'Issue & Optional Photo Proof',
+        services: ['Not Cooling / Fails', 'Heating / Furnace', 'Maintenance / Tune-Up', 'Electrical / Leak / Noise'],
+        lblNotes: 'Briefly describe the problem',
+        phNotes: 'e.g. Thermostat reads 82°F and outdoor unit is not running...',
+        lblPhoto: '📸 Photo of Thermostat or Unit (Optional — speeds up verification)',
+        photoTap: 'Tap here to take or upload a photo',
+        removePhoto: '✕ Remove Photo',
+        sec3: 'Preferred Appointment Window',
+        days: ['TODAY', 'TOMORROW', 'DAY AFTER'],
+        lblTimeSlot: 'Preferred Time Window',
+        slots: ['Morning (8:00 AM - 12:00 PM)', 'Afternoon (12:00 PM - 5:00 PM)', '🔥 Emergency 24/7 Priority'],
+        btnSubmit: () => `🛡️ Send Appointment Request to ${companyName}`,
+        btnSending: () => `⏳ Verifying & sending to ${companyName}...`,
+        errRequired: 'Please enter your Full Name, a valid 10-digit Phone Number, and Property Address.',
+        errMissingLink: 'This booking page was opened without a valid company QR link.',
+        errRateLimit: 'Multiple requests were already submitted in the last hour. Please call our office directly.',
+        doneTitle: 'Service Request Received!',
+        doneSub: () => `Save your confirmation code below. ${companyName} will confirm with you by phone or WhatsApp before sending a technician.`,
+        btnVerifyWa: '💬 Instant Verify via WhatsApp (Fastest)',
+        btnNewReq: 'Submit another request',
+        waVerifyMsg: (code, name, addr) => `Hello ${companyName}, confirming my HVAC service request.\nCode: ${code}\nName: ${name}\nAddress: ${addr}`
       }
     };
 
-    let currentLang = 'en';
-    let selectedDateIdx = 0;
-    let selectedSvcIdx = 0;
-
-    // Detect initial language: URL param ?lang=es / localStorage / browser
-    const p = new URLSearchParams(location.search);
-    if (p.get('lang') === 'es' || p.get('lang') === 'en') {
-      currentLang = p.get('lang');
-    } else if (localStorage.getItem('hvac_lang')) {
-      currentLang = localStorage.getItem('hvac_lang');
-    } else if (navigator.language && navigator.language.startsWith('es')) {
-      currentLang = 'es';
+    function formatPhone(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 10);
+      if (digits.length > 6) {
+        input.value = `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6)}`;
+      } else if (digits.length > 3) {
+        input.value = `(${digits.slice(0,3)}) ${digits.slice(3)}`;
+      } else {
+        input.value = digits;
+      }
     }
 
     function setLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('hvac_lang', lang);
-      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
       document.getElementById('btnLangEs').classList.toggle('active', lang === 'es');
+      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
       applyLanguage();
     }
 
     function applyLanguage() {
       const t = i18n[currentLang];
-      document.title = t.pageTitle;
+      document.title = t.pageTitle();
+      document.getElementById('txtTrustChip').textContent = t.trustChip;
       document.getElementById('txtTitle').textContent = t.title;
-      document.getElementById('txtSubtitle').textContent = t.subtitle;
-      document.getElementById('txtSecLocation').textContent = t.secLocation;
-      document.getElementById('autoBadge').textContent = t.autoBadge;
+      document.getElementById('txtSubtitle').textContent = t.subtitle();
+      document.getElementById('txtUrgentCall').textContent = t.urgentCall;
+      document.getElementById('txtSec1').textContent = t.sec1;
+      document.getElementById('autoBadgeText').textContent = t.autoBadge;
+      document.getElementById('txtShieldNote').textContent = t.shieldNote;
+      document.getElementById('lblRole').textContent = t.lblRole;
+      document.getElementById('roleOwner').textContent = t.roles[0];
+      document.getElementById('roleManager').textContent = t.roles[1];
+      document.getElementById('roleTenant').textContent = t.roles[2];
+      document.getElementById('lblName').textContent = t.lblName;
+      document.getElementById('nameInput').placeholder = t.phName;
+      document.getElementById('lblPhone').textContent = t.lblPhone;
       document.getElementById('lblAddress').textContent = t.lblAddress;
       document.getElementById('addressInput').placeholder = t.phAddress;
       document.getElementById('lblApt').textContent = t.lblApt;
       document.getElementById('aptInput').placeholder = t.phApt;
-      document.getElementById('lblPhone').textContent = t.lblPhone;
-      document.getElementById('phoneInput').placeholder = t.phPhone;
-      document.getElementById('lblName').textContent = t.lblName;
-      document.getElementById('nameInput').placeholder = t.phName;
       document.getElementById('lblEquipment').textContent = t.lblEquipment;
-      document.getElementById('txtSecWhen').textContent = t.secWhen;
-      
-      document.getElementById('lblDay0').textContent = t.days[0];
-      document.getElementById('lblDay1').textContent = t.days[1];
-      document.getElementById('lblDay2').textContent = t.days[2];
-
-      document.getElementById('lblTimeSlot').textContent = t.lblTimeSlot;
-      document.getElementById('optSlotMorning').textContent = t.slots[0];
-      document.getElementById('optSlotAfternoon').textContent = t.slots[1];
-      document.getElementById('optSlotEmergency').textContent = t.slots[2];
-
-      document.getElementById('txtSecProblem').textContent = t.secProblem;
-      document.getElementById('svc0').textContent = t.services[0];
-      document.getElementById('svc1').textContent = t.services[1];
-      document.getElementById('svc2').textContent = t.services[2];
-      document.getElementById('svc3').textContent = t.services[3];
-
+      document.getElementById('txtSec2').textContent = t.sec2;
+      for (let i = 0; i < 4; i++) document.getElementById('svc' + i).textContent = t.services[i];
       document.getElementById('lblNotes').textContent = t.lblNotes;
       document.getElementById('notesInput').placeholder = t.phNotes;
-
-      document.getElementById('btnSubmit').textContent = t.btnSubmit;
-      document.getElementById('txtSuccessTitle').textContent = t.successTitle;
-      document.getElementById('txtSuccessMsg').innerHTML = t.successMsg;
-      document.getElementById('btnSuccessClose').textContent = t.successClose;
-      document.getElementById('txtErrorTitle').textContent = t.errorTitle;
-      document.getElementById('btnErrorClose').textContent = t.errorClose;
+      document.getElementById('lblPhoto').textContent = t.lblPhoto;
+      document.getElementById('txtPhotoTap').textContent = t.photoTap;
+      document.getElementById('btnRemovePhoto').textContent = t.removePhoto;
+      document.getElementById('txtSec3').textContent = t.sec3;
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('lblDay' + i).textContent = t.days[i];
+        document.getElementById('optSlot' + i).textContent = t.slots[i];
+      }
+      document.getElementById('btnSubmit').textContent = t.btnSubmit();
+      document.getElementById('txtDoneTitle').textContent = t.doneTitle;
+      document.getElementById('txtDoneSub').textContent = t.doneSub();
+      document.getElementById('btnVerifyWa').textContent = t.btnVerifyWa;
+      document.getElementById('btnNewReq').textContent = t.btnNewReq;
     }
 
-    // Prefill URL parameters from QR Code
-    const binId = p.get('bin') || '';
-    if (p.get('name')) document.getElementById('nameInput').value = p.get('name');
-    if (p.get('address')) document.getElementById('addressInput').value = p.get('address');
-    if (p.get('phone')) document.getElementById('phoneInput').value = p.get('phone');
-    if (p.get('equipment')) {
-      document.getElementById('equipmentInput').value = p.get('equipment');
-      document.getElementById('autoBadge').style.display = 'block';
-    }
-
-    // Fill date numbers
-    for (let i = 0; i < 3; i++) {
-      const d = new Date(); d.setDate(d.getDate() + i);
-      document.getElementById('d' + i).innerText = d.getDate() + '/' + (d.getMonth() + 1);
+    function pickRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('[data-role]').forEach(el => el.classList.toggle('active', el.dataset.role === role));
     }
 
     function pickDate(idx) {
@@ -332,76 +517,197 @@
       document.querySelectorAll('.service-card').forEach((s, i) => s.classList.toggle('active', i === idx));
     }
 
+    function handlePhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          photoBase64 = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('photoPreviewImg').src = photoBase64;
+          document.getElementById('photoPreviewWrap').style.display = 'block';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto() {
+      photoBase64 = null;
+      document.getElementById('photoFile').value = '';
+      document.getElementById('photoPreviewWrap').style.display = 'none';
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('inlineError');
+      el.textContent = '⚠️ ' + msg;
+      el.style.display = 'block';
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hideError() {
+      document.getElementById('inlineError').style.display = 'none';
+    }
+
+    function resetForm() {
+      document.getElementById('ticketScreen').style.display = 'none';
+      document.getElementById('bookingFormWrap').style.display = 'flex';
+      document.getElementById('notesInput').value = '';
+      clearPhoto();
+    }
+
+    async function loadPublicCompanyInfo() {
+      if (!wsId && legacyBin.length < 8) return;
+      try {
+        const resp = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': API_KEY },
+          body: JSON.stringify({
+            action: 'public_info',
+            workspaceId: wsId || undefined,
+            roomKey: legacyBin || undefined,
+            stickerCustomerId: stickerCid || undefined
+          })
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.company) {
+          if (data.company.name) {
+            const cleanName = String(data.company.name).trim();
+            if (cleanName && !/hvac\s*by\s*oscar/i.test(cleanName)) {
+              companyName = cleanName;
+            }
+            document.getElementById('brandBadge').textContent = '❄️ ' + companyName.toUpperCase();
+            applyLanguage();
+          }
+          if (data.company.phone) {
+            companyPhone = data.company.phone;
+            const callLink = document.getElementById('companyCallLink');
+            callLink.href = 'tel:' + companyPhone.replace(/[^0-9+]/g, '');
+            callLink.textContent = '📞 ' + companyPhone;
+            document.getElementById('callStrip').style.display = 'flex';
+          }
+        }
+      } catch (_) {}
+    }
+
     async function sendBooking() {
+      hideError();
       const t = i18n[currentLang];
-      const address = document.getElementById('addressInput').value.trim();
+      const name = document.getElementById('nameInput').value.trim();
       const phone = document.getElementById('phoneInput').value.trim();
-      if (!address || !phone) {
-        alert(t.valRequired);
+      const phoneDigits = phone.replace(/\D/g, '');
+      const address = document.getElementById('addressInput').value.trim();
+
+      if (!name || phoneDigits.length < 10 || address.length < 4) {
+        showError(t.errRequired);
+        return;
+      }
+      if (!wsId && legacyBin.length < 8) {
+        showError(t.errMissingLink);
         return;
       }
 
       const btn = document.getElementById('btnSubmit');
-      btn.innerText = t.btnSending;
       btn.disabled = true;
-      document.getElementById('statusMsg').textContent = t.statusConnecting;
+      btn.textContent = t.btnSending();
 
       const apt = document.getElementById('aptInput').value.trim();
-      const name = document.getElementById('nameInput').value.trim() || 'Client (QR)';
       const equipment = document.getElementById('equipmentInput').value.trim();
       const notes = document.getElementById('notesInput').value.trim();
       const timeSlot = document.getElementById('timeSlotInput').value;
-      const fullAddr = apt ? address + ', ' + apt : address;
-      const dateText = i18n[currentLang].days[selectedDateIdx] + ' (' + document.getElementById('d' + selectedDateIdx).innerText + ')';
-      const svcText = i18n[currentLang].services[selectedSvcIdx];
-
-      const newBooking = {
-        id: Date.now(),
-        name: name,
-        address: fullAddr,
-        phone: phone,
-        aptNumber: apt,
-        equipment: equipment,
-        problem: svcText + (notes ? ' - ' + notes : ''),
-        requestedDate: dateText,
-        timeSlot: timeSlot,
-        language: currentLang,
-        timestamp: new Date().toISOString(),
-        isAccepted: false
-      };
+      const dateText = t.days[selectedDateIdx] + ' (' + document.getElementById('d' + selectedDateIdx).innerText + ')';
+      const svcText = t.services[selectedSvcIdx];
 
       try {
-        const cleanBin = binId ? binId.replace(/[^a-zA-Z0-9_-]/g, '') : '';
-        const topic = cleanBin ? ('hvac_oscar_' + cleanBin) : 'hvac_by_oscar_citas';
-        const endpoint = 'https://ntfy.sh/' + topic;
-
-        const postResp = await fetch(endpoint, {
+        const resp = await fetch(ENDPOINT, {
           method: 'POST',
-          headers: {
-            'Title': 'New Appointment: ' + name + ' (' + svcText + ')',
-            'Priority': 'high',
-            'Tags': 'snowflake,calendar'
-          },
-          body: JSON.stringify(newBooking)
+          headers: { 'Content-Type': 'application/json', 'apikey': API_KEY },
+          body: JSON.stringify({
+            workspaceId: wsId || undefined,
+            roomKey: legacyBin || undefined,
+            stickerCustomerId: stickerCid || undefined,
+            hp: document.getElementById('hpWebsite').value,
+            elapsedMs: Date.now() - pageOpenedAt,
+            booking: {
+              id: Date.now(),
+              name,
+              address,
+              aptNumber: apt,
+              phone,
+              equipment,
+              callerRole: selectedRole,
+              stickerCustomerId: stickerCid || undefined,
+              problem: svcText + (notes ? ' — ' + notes : ''),
+              requestedDate: dateText,
+              timeSlot,
+              language: currentLang,
+              photoBase64: photoBase64 || undefined
+            }
+          })
         });
+        const res = await resp.json().catch(() => ({}));
+        if (resp.status === 429) {
+          showError(t.errRateLimit);
+          btn.disabled = false;
+          btn.textContent = t.btnSubmit();
+          return;
+        }
+        if (!resp.ok || !res.ok) {
+          throw new Error(res.message || res.error || ('HTTP ' + resp.status));
+        }
 
-        if (!postResp.ok) throw new Error('HTTP ' + postResp.status);
+        const code = res.verificationCode || 'HVAC-OK';
+        if (res.company?.phone) companyPhone = res.company.phone;
+        document.getElementById('ticketCodeDisplay').textContent = code;
 
-        // Success!
-        document.getElementById('statusMsg').textContent = '';
-        document.getElementById('successModal').style.display = 'flex';
+        const waBtn = document.getElementById('btnVerifyWa');
+        const waDigits = (companyPhone || '').replace(/\D/g, '');
+        const waTarget = waDigits.length === 10 ? ('1' + waDigits) : waDigits;
+        const waText = t.waVerifyMsg(code, name, apt ? (address + ', ' + apt) : address);
+        if (waTarget.length >= 10) {
+          waBtn.href = 'https://wa.me/' + waTarget + '?text=' + encodeURIComponent(waText);
+          waBtn.style.display = 'inline-flex';
+        } else {
+          waBtn.style.display = 'none';
+        }
+
+        document.getElementById('bookingFormWrap').style.display = 'none';
+        document.getElementById('ticketScreen').style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
-        console.error('Booking error:', err);
-        document.getElementById('errorMsg').textContent = 'Error: ' + err.message;
-        document.getElementById('errorModal').style.display = 'flex';
-        btn.innerText = t.btnSubmit;
+        showError(err.message || 'Connection error');
+      } finally {
         btn.disabled = false;
-        document.getElementById('statusMsg').textContent = '';
+        btn.textContent = t.btnSubmit();
       }
     }
 
-    // Initialize Language
+    // Safe prefill: ONLY equipment/unit label & optional street from secure stickers (NEVER phone!)
+    const eqParam = p.get('eq') || p.get('equipment') || '';
+    if (eqParam) {
+      document.getElementById('equipmentInput').value = eqParam;
+      document.getElementById('autoBadge').style.display = 'flex';
+    }
+    if (p.get('unit')) document.getElementById('aptInput').value = p.get('unit');
+    if (p.get('address')) document.getElementById('addressInput').value = p.get('address');
+    // Note: Intentionally do NOT auto-fill phone from URL so caller must prove phone identity!
+
+    for (let i = 0; i < 3; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      document.getElementById('d' + i).innerText = (d.getMonth() + 1) + '/' + d.getDate();
+    }
+
     setLanguage(currentLang);
+    loadPublicCompanyInfo();
   </script>
 </body>
 </html>
